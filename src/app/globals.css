@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-navy text-silver antialiased; font-family: Inter, "Avenir Next", system-ui, sans-serif; }
+  h1, h2, h3, strong { @apply text-white font-bold; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -.035em; }
+  :focus-visible { outline: 3px solid #E5C158; outline-offset: 4px; }
+}
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+  .mast, footer { @apply flex items-center justify-between gap-4; }
+  .mast { padding-block: 1.1rem; }
+  .wordmark, nav { @apply flex items-center; gap: .75rem; }
+  .wordmark strong, .wordmark small { display: block; }
+  .wordmark strong { font-size: 1.15rem; line-height: 1.1; }
+  .wordmark small { @apply text-gold uppercase; font-size: .61rem; letter-spacing: .17em; margin-top: .22rem; }
+  nav { gap: clamp(.8rem, 3vw, 2.5rem); font-size: .9rem; }
+  nav a, address a { padding-block: .5rem; }
+  nav a:hover, address a:hover { @apply text-gold-hover underline; }
+  .skip { @apply sr-only; }
+  .skip:focus { @apply not-sr-only fixed bg-navy p-3; z-index: 3; }
+  .hero { position: relative; isolation: isolate; background: radial-gradient(ellipse at 44% 32%, #1a314b, #0b192c 74%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #07142170; clip-path: polygon(0 98%,100% 68%,100% 100%,0 100%); }
+  .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(95deg,#aa7721,#f3d66a 51%,#b47f20); }
+  .hero-inner { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(1.8rem, 4vw, 4rem); }
+  .eyebrow,.hero h1 span,.strap,.emblem figcaption { text-transform: uppercase; }
+  .eyebrow { @apply text-gold; font-size: .73rem; font-weight: 650; letter-spacing: .21em; }
+  .hero h1 { font-size: clamp(2.52rem,5.84vw,5.28rem); line-height: 1; letter-spacing: -.045em; text-transform: uppercase; }
+  .hero h1 span { @apply text-gold block; font-size: .36em; letter-spacing: .19em; margin: 1.2rem 0 .32rem; }
+  .strap { display: inline-block; border-bottom: 1px solid #d4af3780; padding: .65rem 0 1rem; letter-spacing: .16em; font-size: clamp(.7rem,1.45vw,1.03rem); }
+  .intro { margin: 1rem 0; max-width: 38ch; }
+  .button { @apply inline-flex items-center justify-center gap-5 rounded bg-gold px-5 py-3 font-bold text-navy hover:bg-gold-hover; }
+  .emblem { @apply flex flex-col items-center text-center; }
+  .emblem img { width: clamp(7.2rem,16vw,12.8rem); height: auto; filter: drop-shadow(0 12px 18px #0006); }
+  .emblem figcaption { @apply text-gold; font-size: .68rem; line-height: 1.7; letter-spacing: .21em; margin-top: 1rem; }
+  .service-section,.request-page { padding-block: clamp(2.5rem,5vw,5rem); }
+  .service-grid { @apply grid gap-4 mt-6 sm:grid-cols-2; }
+  .service-grid a,.form-panel { @apply block bg-slatecard rounded border border-white/10 p-6; }
+  .service-grid a { height: 100%; }
+  .service-grid a:hover { border-color: #D4AF37; }
+  .service-grid h3 { font-size: 1.2rem; }
+  .service-grid p { margin-top: .5rem; }
+  footer { border-top: 1px solid #ffffff25; padding-block: 2rem; flex-wrap: wrap; }
+  address { @apply grid not-italic; }
+  .request-page { max-width: 44rem; }
+  .request-page h1 { font-size: clamp(2.4rem,5vw,4rem); letter-spacing: -.045em; }
+  .form-panel { margin-top: 1.5rem; }
+  fieldset { display: grid; gap: 1.1rem; }
+  label { @apply grid gap-2 font-medium text-white; }
+  input,select { @apply block w-full rounded border border-silver/50 bg-navy p-3 text-white; }
+  code { overflow-wrap: anywhere; }
+  [role=alert]:not(:empty) { margin-top: 1rem; }
+  @media(max-width: 640px) {
+    .wrap { width: calc(100% - 2.5rem - 20px); }
+    .mast { flex-wrap: wrap; }
+    .hero-inner { grid-template-columns: 1fr; position: relative; }
+    .hero-copy { padding-top: .5rem; }
+    .emblem { position: absolute; top: 2.15rem; right: 0; }
+    .emblem img { width: clamp(2.2rem,8vw,3.2rem); }
+    .emblem figcaption { display: none; }
+    .hero h1 span { margin-top: 1rem; }
+  }
+}

@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ServiceCode {
+  brake_service
+  tune_up
+  basic_engine_repair
+  pre_purchase_inspection
+
+  @@map("service_code")
+}
+
+model RepairRequest {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId String      @unique @map("submission_id") @db.Uuid
+  service      ServiceCode @map("service_code")
+  fullName     String      @map("full_name") @db.VarChar(100)
+  email        String      @db.VarChar(254)
+  vehicle      String      @db.VarChar(120)
+  city         String      @db.VarChar(100)
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("repair_requests")
+}
